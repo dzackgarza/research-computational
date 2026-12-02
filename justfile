@@ -1,3 +1,4 @@
+[private]
 test:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -30,4 +31,13 @@ test:
         raise SystemExit(f"machine-local FLINT symlink was imported: {local_link}")
     PY
 
+[private]
 test-ci: test
+
+[private]
+test-commit:
+    @ai-review-ci local-check --scope staged
+
+[private]
+test-push:
+    @ai-review-ci local-check --scope push
